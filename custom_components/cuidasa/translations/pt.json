@@ -1,0 +1,145 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ligar ao Cuidasa",
+        "description": "Na app Cuidasa, abra Conta › Integrações › Home Assistant, escolha a casa e copie a chave de ligação. A chave vale para uma casa e expira em 24 h se não for usada. Ainda não tem conta? Crie em {signup_url}",
+        "data": {
+          "token": "Chave de ligação"
+        }
+      },
+      "house": {
+        "title": "Casa nova",
+        "description": "Esta chave cria uma casa nova no Cuidasa. Escolha o nome e o país.",
+        "data": {
+          "name": "Nome da casa",
+          "country": "País"
+        }
+      },
+      "rooms": {
+        "title": "Divisões de {house}",
+        "description": "Para cada área do Home Assistant, escolha uma divisão existente, crie uma divisão ou ignore a área. Ainda nada é enviado."
+      },
+      "equipment": {
+        "title": "Itens da casa em {house}",
+        "description": "Escolha os dispositivos que são itens da casa, coisas que pedem manutenção (ar condicionado, estores, fechaduras, eletrodomésticos). Os sugeridos já vêm marcados. Sensores, telemóveis e serviços não aparecem. Vão só o nome, o fabricante e o modelo; número de série, endereço de rede e ids não saem do Home Assistant.",
+        "data": {
+          "devices": "Dispositivos"
+        }
+      },
+      "equipment_match": {
+        "title": "Já está no Cuidasa?",
+        "description": "O Cuidasa já tem um item da casa parecido na mesma divisão ou sem divisão. Escolha o existente se for o mesmo, para não duplicar, ou crie um novo item da casa."
+      },
+      "review": {
+        "title": "Revisão",
+        "description": "Vamos criar {create} divisões, ligar {link} divisões existentes e enviar {equipment} dispositivos como itens da casa em {house}. Pode mudar o nome das divisões e dos itens novos abaixo. Os ids de área e de dispositivo não saem do Home Assistant."
+      },
+      "reauth_confirm": {
+        "title": "Ligar {house} de novo",
+        "description": "A ligação ao Cuidasa foi desligada ou expirou. Gere uma chave nova na app para a mesma casa e cole-a aqui. As divisões continuam ligadas.",
+        "data": {
+          "token": "Chave de ligação"
+        }
+      }
+    },
+    "error": {
+      "invalid_token_format": "Isto não é uma chave de ligação do Cuidasa. Começa por cuidasa_ e tem 51 caracteres.",
+      "invalid_auth": "O Cuidasa não aceitou esta chave. Pode ter expirado ou ter sido desligada na app. Gere outra.",
+      "not_enabled": "A integração com o Home Assistant ainda não está disponível para esta conta.",
+      "client_outdated": "Esta versão da integração já não é aceite. Atualize a integração Cuidasa.",
+      "terms_outdated": "Abra a app Cuidasa e aceite os Termos novos. Depois tente de novo.",
+      "rate_limited": "Demasiadas tentativas. Espere um minuto e tente de novo.",
+      "cannot_connect": "Não foi possível contactar o Cuidasa. Verifique a internet e tente de novo.",
+      "house_limit": "Esta conta já tem o número máximo de casas.",
+      "invalid_house": "Verifique o nome e o país da casa.",
+      "invalid_name": "Use um nome com 1 a 60 caracteres.",
+      "too_many_rooms": "Escolha no máximo 50 divisões de cada vez.",
+      "room_limit": "Esta casa chegou ao limite de 30 divisões. Ignore algumas áreas.",
+      "sync_limit": "Esta ligação chegou ao limite de sincronizações de hoje. Tente amanhã.",
+      "wrong_house": "Esta chave é de outra casa. Gere na app a chave de {house}.",
+      "unknown": "Algo correu mal. Tente de novo.",
+      "too_many_equipment": "Escolha no máximo 100 dispositivos de cada vez.",
+      "equipment_limit": "Esta casa chegou ao limite de 100 itens da casa. Desmarque alguns dispositivos.",
+      "equipment_changed": "Os itens da casa na app do Cuidasa mudaram entretanto. Comece de novo.",
+      "same_equipment_twice": "Cada item da casa existente só pode ser ligado a um dispositivo."
+    },
+    "abort": {
+      "already_configured": "Esta casa já está ligada ao Home Assistant.",
+      "reauth_successful": "Ligação refeita.",
+      "invalid_auth": "O Cuidasa não aceitou esta chave. Comece de novo com uma chave nova.",
+      "cannot_connect": "Não foi possível contactar o Cuidasa. Tente mais tarde.",
+      "unknown": "Algo correu mal. Tente de novo.",
+      "not_enabled": "A integração com o Home Assistant ainda não está disponível para esta conta.",
+      "rate_limited": "Demasiadas tentativas. Espere um minuto e comece de novo.",
+      "terms_outdated": "Abra a app Cuidasa e aceite os Termos novos. Depois comece de novo.",
+      "client_outdated": "Esta versão da integração já não é aceite. Atualize a integração Cuidasa.",
+      "reconfigure_successful": "Sincronizado com o Cuidasa.",
+      "wrong_house": "Esta ligação agora é de outra casa. Remova a integração e ligue de novo."
+    }
+  },
+  "selector": {
+    "room_action": {
+      "options": {
+        "create": "Criar divisão",
+        "ignore": "Ignorar esta área"
+      }
+    },
+    "equipment_match": {
+      "options": {
+        "new": "É outro: criar um novo item da casa"
+      }
+    },
+    "from_cuidasa": {
+      "options": {
+        "summary": "Resumo: problemas abertos, tarefas em atraso e a próxima tarefa",
+        "tasks": "Tarefas do plano como lista de tarefas (só leitura)"
+      }
+    }
+  },
+  "issues": {
+    "terms_outdated": {
+      "title": "O Cuidasa precisa que aceite os Termos novos",
+      "description": "A ligação de {house} está parada até aceitar os Termos novos. Abra a app Cuidasa e aceite-os. Nada foi apagado e não é preciso ligar de novo."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções do Cuidasa",
+        "description": "Sensores de fuga, fumo, monóxido de carbono e gás: escolha quais abrem um problema no Cuidasa e quais só registam o disparo no histórico da divisão. Os outros não enviam nada. O problema aberto pelo sensor não é analisado sozinho: o Cuidasa pede uma fotografia ou uma descrição na app. Ao Cuidasa vão o tipo do sensor, a hora e um código derivado do sensor; o nome fica no Home Assistant.\n\nEscolha também o que o Cuidasa devolve ao Home Assistant para {house}. Por omissão, nada. O Home Assistant consulta o Cuidasa a cada 30 minutos; o Cuidasa nunca se liga ao Home Assistant.",
+        "data": {
+          "sensors_open_problem": "Abrem um problema",
+          "sensors_log": "Só registam no histórico da divisão",
+          "from_cuidasa": "Do Cuidasa"
+        }
+      }
+    },
+    "error": {
+      "sensor_in_both": "O mesmo sensor está nas duas listas. Deixe-o só numa."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "open_problems": {
+        "name": "Problemas abertos"
+      },
+      "overdue_tasks": {
+        "name": "Tarefas em atraso"
+      },
+      "next_task": {
+        "name": "Próxima tarefa"
+      }
+    },
+    "todo": {
+      "plan": {
+        "name": "Plano de manutenção"
+      }
+    }
+  },
+  "exceptions": {
+    "read_only": {
+      "message": "Esta lista é só de leitura. Marque a tarefa na app Cuidasa."
+    }
+  }
+}

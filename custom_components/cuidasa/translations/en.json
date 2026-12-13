@@ -1,0 +1,145 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Cuidasa",
+        "description": "In the Cuidasa app, open Account › Integrations › Home Assistant, choose the home and copy the connection key. The key works for one home and expires in 24 hours if not used. No account yet? Create one at {signup_url}",
+        "data": {
+          "token": "Connection key"
+        }
+      },
+      "house": {
+        "title": "New home",
+        "description": "This key creates a new home in Cuidasa. Choose its name and country.",
+        "data": {
+          "name": "Home name",
+          "country": "Country"
+        }
+      },
+      "rooms": {
+        "title": "Rooms in {house}",
+        "description": "For each Home Assistant area, choose an existing room, create a room or ignore the area. Nothing is sent yet."
+      },
+      "equipment": {
+        "title": "Home items in {house}",
+        "description": "Choose the devices that are home items, things that need maintenance (air conditioner, shutters, locks, appliances). The suggested ones are already checked. Sensors, phones and services are not listed. Only the name, manufacturer and model are sent; serial numbers, network addresses and ids never leave Home Assistant.",
+        "data": {
+          "devices": "Devices"
+        }
+      },
+      "equipment_match": {
+        "title": "Already in Cuidasa?",
+        "description": "Cuidasa already has a similar home item in the same room or without a room. Choose the existing one if it is the same, so nothing is duplicated, or create a new home item."
+      },
+      "review": {
+        "title": "Review",
+        "description": "We will send {create} new rooms, link {link} existing rooms and send {equipment} devices as home items in {house}. You can rename the new rooms and home items below. Area and device ids never leave Home Assistant."
+      },
+      "reauth_confirm": {
+        "title": "Reconnect {house}",
+        "description": "The connection to Cuidasa was revoked or expired. Create a new key in the app for the same home and paste it here. Your rooms stay linked.",
+        "data": {
+          "token": "Connection key"
+        }
+      }
+    },
+    "error": {
+      "invalid_token_format": "This is not a Cuidasa connection key. It starts with cuidasa_ and has 51 characters.",
+      "invalid_auth": "Cuidasa did not accept this key. It may have expired or been disconnected in the app. Create a new one.",
+      "not_enabled": "The Home Assistant integration is not available for this account yet.",
+      "client_outdated": "This version of the integration is no longer supported. Update the Cuidasa integration.",
+      "terms_outdated": "Open the Cuidasa app and accept the new Terms, then try again.",
+      "rate_limited": "Too many attempts. Wait a minute and try again.",
+      "cannot_connect": "Could not reach Cuidasa. Check the internet connection and try again.",
+      "house_limit": "This account already has the maximum number of homes.",
+      "invalid_house": "Check the home name and country.",
+      "invalid_name": "Use a name with 1 to 60 characters.",
+      "too_many_rooms": "Choose at most 50 rooms at a time.",
+      "room_limit": "This home reached the limit of 30 rooms. Ignore some areas.",
+      "sync_limit": "This connection reached today's sync limit. Try again tomorrow.",
+      "wrong_house": "This key belongs to another home. Create a key for {house} in the app.",
+      "unknown": "Something went wrong. Try again.",
+      "too_many_equipment": "Choose at most 100 devices at a time.",
+      "equipment_limit": "This home reached the limit of 100 home items. Uncheck some devices.",
+      "equipment_changed": "The home items in the Cuidasa app changed in the meantime. Start again.",
+      "same_equipment_twice": "Each existing home item can be linked to one device only."
+    },
+    "abort": {
+      "already_configured": "This home is already connected to Home Assistant.",
+      "reauth_successful": "Connection restored.",
+      "invalid_auth": "Cuidasa did not accept this key. Start again with a new key.",
+      "cannot_connect": "Could not reach Cuidasa. Try again later.",
+      "unknown": "Something went wrong. Try again.",
+      "not_enabled": "The Home Assistant integration is not available for this account yet.",
+      "rate_limited": "Too many attempts. Wait a minute and start again.",
+      "terms_outdated": "Open the Cuidasa app and accept the new Terms, then start again.",
+      "client_outdated": "This version of the integration is no longer supported. Update the Cuidasa integration.",
+      "reconfigure_successful": "Synced with Cuidasa.",
+      "wrong_house": "This connection now belongs to another home. Remove the integration and connect again."
+    }
+  },
+  "selector": {
+    "room_action": {
+      "options": {
+        "create": "Create a room",
+        "ignore": "Ignore this area"
+      }
+    },
+    "equipment_match": {
+      "options": {
+        "new": "It is another one: create a new home item"
+      }
+    },
+    "from_cuidasa": {
+      "options": {
+        "summary": "Summary: open problems, overdue tasks and the next task",
+        "tasks": "Plan tasks as a to-do list (read only)"
+      }
+    }
+  },
+  "issues": {
+    "terms_outdated": {
+      "title": "Cuidasa needs you to accept the new Terms",
+      "description": "The connection of {house} is paused until you accept the new Terms. Open the Cuidasa app and accept them. Nothing was deleted and you do not need to reconnect."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cuidasa options",
+        "description": "Leak, smoke, carbon monoxide and gas sensors: choose which ones open a problem in Cuidasa and which only log the trigger in the room history. The others send nothing. A problem opened by a sensor is not analysed on its own: Cuidasa asks for a photo or a description in the app. Cuidasa receives the sensor type, the time and a code derived from the sensor; the name stays in Home Assistant.\n\nAlso choose what Cuidasa sends back to Home Assistant for {house}. Nothing is the default. Home Assistant asks Cuidasa every 30 minutes; Cuidasa never connects to Home Assistant.",
+        "data": {
+          "sensors_open_problem": "Open a problem",
+          "sensors_log": "Only log in the room history",
+          "from_cuidasa": "From Cuidasa"
+        }
+      }
+    },
+    "error": {
+      "sensor_in_both": "The same sensor is in both lists. Keep it in one."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "open_problems": {
+        "name": "Open problems"
+      },
+      "overdue_tasks": {
+        "name": "Overdue tasks"
+      },
+      "next_task": {
+        "name": "Next task"
+      }
+    },
+    "todo": {
+      "plan": {
+        "name": "Maintenance plan"
+      }
+    }
+  },
+  "exceptions": {
+    "read_only": {
+      "message": "This list is read only. Mark the task in the Cuidasa app."
+    }
+  }
+}

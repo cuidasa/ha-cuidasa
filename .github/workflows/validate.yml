@@ -1,0 +1,48 @@
+name: Validate
+
+# HACS Action and hassfest, the two checks the Home Assistant Marketplace and the HACS default list ask for.
+# Runs on every push and pull request, daily (to catch a Home Assistant release that breaks the integration),
+# by hand, and before every release (release.yml calls it). Actions are pinned by commit SHA.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  hacs:
+    name: HACS Action
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The HACS Action only validates public repositories ("is private, the HACS action can only validate public
+      # repositories"). While this repository is private the check is skipped with a notice; once public it always runs.
+      - name: Repository visibility
+        id: visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          private=$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)
+          echo "private=$private" >> "$GITHUB_OUTPUT"
+          if [ "$private" = true ]; then echo "::notice::Private repository: HACS Action skipped until it is public."; fi
+      - if: steps.visibility.outputs.private == 'false'
+        uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa # main (2026-06-08)
+        with:
+          category: integration
+          comment: false
+
+  hassfest:
+    name: hassfest
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: home-assistant/actions/hassfest@07f46fd2e19967768b5fd3000f91f857452b767c # 2026.11.0
