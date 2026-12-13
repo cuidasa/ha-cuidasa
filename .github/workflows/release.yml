@@ -24,4 +24,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --notes-from-tag --latest
+        # The notes are the annotation of the tag, read through the API: `--notes-from-tag` needs a local clone and
+        # `gh` refuses it together with `--repo`.
+        run: |
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq 'select(.object.type == "tag") | .object.sha')
+          [ -n "$sha" ] || { echo "::error::$TAG is not an annotated tag"; exit 1; }
+          notes=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$sha" --jq .message)
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --notes "$notes" --latest
