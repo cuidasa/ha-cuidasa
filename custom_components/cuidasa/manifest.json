@@ -3,10 +3,10 @@
   "name": "Cuidasa",
   "codeowners": ["@SchulzWill"],
   "config_flow": true,
-  "documentation": "https://github.com/cuidasa/ha-cuidasa",
+  "documentation": "https://cuidasa.com/en/help/home-assistant/",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/cuidasa/ha-cuidasa/issues",
   "requirements": [],
-  "version": "1.0.3"
+  "version": "1.0.4"
 }

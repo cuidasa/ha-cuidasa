@@ -7,13 +7,17 @@ photo, get the likely cause and who to call, and follow a maintenance plan for t
 integration, made by Cuidasa, connects one Home Assistant to one home in your Cuidasa account. It sends your rooms
 and home items, so you do not type them, and the alerts of the leak, smoke and gas sensors you choose.
 
+Step by step with screenshots: [English](https://cuidasa.com/en/help/home-assistant/) ·
+[Português (Portugal)](https://cuidasa.com/pt/ajuda/home-assistant/) ·
+[Português (Brasil)](https://cuidasa.com/br/ajuda/home-assistant/).
+
 ## Requirements
 
 - **A Cuidasa account** with a confirmed email. Create it at [cuidasa.app](https://cuidasa.app); it cannot be created
   from Home Assistant.
 - **A connection key** for one home, created in the Cuidasa app (see [Set up](#set-up)).
 - **Home Assistant 2026.10.4 or later**, for every install method. The Marketplace (Settings › Marketplace) is built
-  in from 2026.11; on 2026.10 install with HACS.
+  in from 2026.11; HACS is only for versions before that.
 - The integration is in English, Portuguese (Portugal) and Portuguese (Brazil).
 
 ## Cost
@@ -26,10 +30,10 @@ yourself, and the app shows the price before you pay for anything.
 
 **Marketplace (Home Assistant 2026.11 or later).** Click the button at the top, or go to Settings › Marketplace ›
 **Add from link** and paste `https://github.com/cuidasa/ha-cuidasa`. The Marketplace asks you to connect a GitHub
-account (a free one is enough) the first time you add a repository from a link. Download **Cuidasa** and restart
-Home Assistant.
+account (a free one is enough) the first time you add a repository from a link. Open **Cuidasa** in the Marketplace,
+select **Install** and restart Home Assistant.
 
-**HACS (Home Assistant 2026.10).** HACS › ⋮ › Custom repositories, add `https://github.com/cuidasa/ha-cuidasa` with the
+**HACS (only before Home Assistant 2026.11).** HACS › ⋮ › Custom repositories, add `https://github.com/cuidasa/ha-cuidasa` with the
 category **Integration**, download **Cuidasa** and restart.
 
 **Manual.** Copy `custom_components/cuidasa` from the [latest release](https://github.com/cuidasa/ha-cuidasa/releases/latest)
@@ -126,6 +130,8 @@ delete the home or your account in the app (Account › Privacy and data).
 
 Open an [issue](https://github.com/cuidasa/ha-cuidasa/issues) or write to hello@cuidasa.com. This repository receives
 one snapshot per release. Development happens in the Cuidasa project, so pull requests here are read but not merged.
+
+To report a vulnerability, follow the [security policy](SECURITY.md) instead of opening an issue.
 
 Cuidasa is not affiliated with or endorsed by Home Assistant, Nabu Casa or the Open Home Foundation.
 

@@ -4,7 +4,7 @@ from typing import Final
 
 DOMAIN: Final = "cuidasa"
 # Igual ao "version" do manifest.json: vai no User-Agent, e a API recusa abaixo de 0.1.0 com 426 CLIENT_OUTDATED.
-VERSION: Final = "1.0.3"
+VERSION: Final = "1.0.4"
 API_URL: Final = "https://api.cuidasa.app/api/integrations/v1"
 SIGNUP_URL: Final = "https://cuidasa.app/?utm_source=home_assistant&utm_medium=integration"
 
